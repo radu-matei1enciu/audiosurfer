@@ -17,3 +17,7 @@ void lightDownMultipleLeds (uint8_t);
 void lightDownAllLeds (); 
 
 void lightToggleOneLed(int);
+
+void dimLed(int, int, int);   
+   /* parameters: lednumber, 
+       percentage, duration */ 
