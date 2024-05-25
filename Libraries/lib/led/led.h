@@ -27,3 +27,8 @@ void fadeInLed(int, int);
 
 void fadeOutLed(int, int);   
    /* parameters: lednumber, duration*/ 
+
+void blipLed(int, int);
+   /* parameters: lednumber, blips*/
+void blipAllLeds(int);
+   /* parameters:blips*/

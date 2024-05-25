@@ -57,3 +57,19 @@ void fadeOutLed(int lednumber, int duration){
         dimLed(lednumber,i,duration/100);
     }
 }
+void blipLed(int lednumber, int blips){
+    for(int i=0;i<blips;i++){
+  lightUpOneLed(lednumber);
+  _delay_ms(500);
+  lightDownOneLed(lednumber);
+  _delay_ms(500);
+ }
+}
+void blipAllLeds(int blips){
+for(int i=0;i<blips;i++){
+  lightUpAllLeds();
+  _delay_ms(500);
+  lightDownAllLeds();
+  _delay_ms(500);
+ }
+}
