@@ -21,3 +21,6 @@ void lightToggleOneLed(int);
 void dimLed(int, int, int);   
    /* parameters: lednumber, 
        percentage, duration */ 
+
+void fadeInLed(int, int);   
+   /* parameters: lednumber, duration*/ 

@@ -1,6 +1,8 @@
 #include <avr/io.h>
 #include <stdio.h>
 #include <led.h>
+#define __DELAY_BACKWARD_COMPATIBLE__
+#include <util/delay.h>
 #define NUMBER_OF_LEDS 4 
 
 void enableOneLed(int lednumber){
@@ -37,6 +39,16 @@ void lightToggleOneLed(int lednumber){
     if ( lednumber < 0 || lednumber > 3 ) return;
     PORTB ^= ( 1 << ( PB2 + lednumber )); 
 }
-void dimLed(int lednumber, int precentage, int duration){
-    
+void dimLed(int lednumber, int percentage, int duration){
+    for(int i=0;i<duration;i++){
+        _delay_ms(1 - (double) percentage/100);
+        lightUpOneLed(lednumber);
+        _delay_ms((double)percentage/100);
+        lightDownOneLed(lednumber);
+    }
+}
+void fadeInLed(int lednumber, int duration){
+    for(int i=0;i<duration;i++){
+        dimled(lednumber,i/duration/100+1,duration/100);
+    }
 }
