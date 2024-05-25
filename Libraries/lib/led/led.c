@@ -48,7 +48,12 @@ void dimLed(int lednumber, int percentage, int duration){
     }
 }
 void fadeInLed(int lednumber, int duration){
-    for(int i=0;i<duration;i++){
-        dimled(lednumber,i/duration/100+1,duration/100);
+    for(int i=0;i<100;i++){
+        dimLed(lednumber,i,duration/100);
+    }
+}
+void fadeOutLed(int lednumber, int duration){
+    for(int i=99;i>=0;i--){
+        dimLed(lednumber,i,duration/100);
     }
 }

@@ -24,3 +24,6 @@ void dimLed(int, int, int);
 
 void fadeInLed(int, int);   
    /* parameters: lednumber, duration*/ 
+
+void fadeOutLed(int, int);   
+   /* parameters: lednumber, duration*/ 
