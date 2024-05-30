@@ -84,3 +84,19 @@ void blipAllLedsLong(int blips){
   _delay_ms(1500);
  }
 }
+void knightRiderLeds(){
+    for(int i = 0; i < 10; i++){
+        // Turn on LEDs in sequence
+        for(int j = 0; j < NUMBER_OF_LEDS; j++){
+            lightUpOneLed(j);
+            _delay_ms(100); // Adjust delay as needed for desired speed
+            lightDownOneLed(j);
+        }
+        // Turn off LEDs in reverse sequence
+        for(int j = NUMBER_OF_LEDS - 2; j >= 0; j--){
+            lightUpOneLed(j);
+            _delay_ms(100); // Adjust delay as needed for desired speed
+            lightDownOneLed(j);
+        }
+    }
+}

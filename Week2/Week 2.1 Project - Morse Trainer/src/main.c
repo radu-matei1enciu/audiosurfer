@@ -4,46 +4,10 @@
 #include <led.h>
 #include <button.h>
 #include <usart.h>
+#include <string.h> 
 int correctOption;
-int lightUpDotOrDash(int element){
-    switch(element){
-        case 0:{
-            blipAllLeds(1); return 1;
-        }
-        case 1:{
-            blipAllLedsLong(1); return 1;
-        }
-        default:{
-            return 0;
-        }
-    }
-}
-
-ISR(PCINT1_vect){
-    if(buttonPushed(1)){
-        checkAnswer(1); return;
-    }
-    if(buttonPushed(2)){
-       checkAnswer(2); return;
-    }
-    if(buttonPushed(3)){ checkAnswer(3); return;
-    }
-}
-
-void checkAnswer(int answer){
-    if(answer==1&&correctOption==1){
-        printf("You were right it was option 1!!!");
-    }else{
-    if(answer==2&&correctOption==2){
-      printf("You were right it was option 2!!!");
-    }else{
-    if(answer==3&&correctOption==3){
-    printf("You were right it was option 3!!!");
-    }else{
-    printf("You were wrong...");}}}
-}
-int main(){
-    // Define the Morse code array
+int score=0;
+ // Define the Morse code array
     int morseArray[36][6] = {
         {1, 1, 1, 1, 1, -1},     // 0: -----
         {0, 1, 1, 1, 1, -1},     // 1: .----
@@ -82,7 +46,65 @@ int main(){
         {1, 0, 1, 1, -1, -1},    // Y: -.--
         {1, 1, 0, 0, -1, -1}     // Z: --
     };
+void wordCoder(char word[]){
+    for(int i=0;i<strlen(word)-1;i++){
+        int characterid;
+        if(word[i]>47&&word[i]<58){
+            characterid=word[i]-48;
+        }else{
+            if(word[i]>64&&word[i]<91){
+            characterid=word[i]-55;
+            }else{
+                if(word[i]>96&&word[i]<123){
+                characterid=word[i]-87;
+                }
+            }
+        }
+        int j=0;
+        while(lightUpDotOrDash(morseArray[characterid][j++])) {
+            // Loop through the Morse code
+        }
+        _delay_ms(2000);
+    }
+}
+int lightUpDotOrDash(int element){
+    switch(element){
+        case 0:{
+            blipAllLeds(1); return 1;
+        }
+        case 1:{
+            blipAllLedsLong(1); return 1;
+        }
+        default:{
+            return 0;
+        }
+    }
+}
 
+ISR(PCINT1_vect){
+    if(buttonPushed(1)){
+        checkAnswer(1); return;
+    }
+    if(buttonPushed(2)){
+       checkAnswer(2); return;
+    }
+    if(buttonPushed(3)){ checkAnswer(3); return;
+    }
+}
+
+void checkAnswer(int answer){
+    if(answer==1&&correctOption==1){
+        printf("You were right it was");score++;
+    }else{
+    if(answer==2&&correctOption==2){
+      printf("You were right it was ");score++;
+    }else{
+    if(answer==3&&correctOption==3){
+    printf("You were right it was ");score++;
+    }else{
+    printf("You were wrong... it was ");}}}
+}
+int main(){
     // Initialize hardware and peripherals
     initUSART();
     enableAllLeds();
@@ -100,6 +122,8 @@ int main(){
     enableButton(3);
     enableAllButtonInterrupts();
     sei();
+
+    knightRiderLeds();
 
     // Start the application
     for(int i = 0; i < 5; i++){
@@ -130,8 +154,12 @@ int main(){
         while(!buttonPushed(1) && !buttonPushed(2) && !buttonPushed(3)) {
             _delay_ms(100);
         }
+        printf("%c\nYour score is %d/5",character,score);
         // After detecting a button press, process is handled in ISR
         _delay_ms(2000);  // Delay for next iteration to give time for observation
     }
+    //I m going to use the wordCoder function to do the dance
+    char word[]={'C','y','a'};
+    wordCoder(word);
     return 0;
 }

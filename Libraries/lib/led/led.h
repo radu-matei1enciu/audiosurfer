@@ -35,3 +35,4 @@ void blipLed(int, int);
 void blipAllLeds(int);
    /* parameters:blips*/
 void blipAllLedsLong(int);
+void knightRiderLeds();
