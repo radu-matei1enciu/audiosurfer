@@ -1,5 +1,6 @@
 #include <util/delay.h>
 #include <avr/io.h>
+#include <avr/interrupt.h>
 #include "usart.h"
 #include "button.h"
 
@@ -28,4 +29,18 @@ int buttonReleased(int button) {
         }
     }
     return 0;
+}
+
+int enableButtonInterrupt(int button){
+    PCICR|= _BV(PCIE1);
+    PCMSK1|=_BV(PC1);
+    return 1;
+}
+
+int enableAllButtonInterrupts(){
+    PCICR|= _BV(PCIE1);
+    PCMSK1|=_BV(PC1);
+    PCMSK1|=_BV(PC2);
+    PCMSK1|=_BV(PC3);
+    return 1;
 }

@@ -39,6 +39,9 @@ void lightToggleOneLed(int lednumber){
     if ( lednumber < 0 || lednumber > 3 ) return;
     PORTB ^= ( 1 << ( PB2 + lednumber )); 
 }
+void lightToggleMultipleLeds(uint8_t leds){
+    PORTB ^= leds << 1;
+}
 void dimLed(int lednumber, int percentage, int duration){
     for(int i=0;i<duration;i++){
         _delay_ms(1 - (double) percentage/100);
@@ -71,5 +74,13 @@ for(int i=0;i<blips;i++){
   _delay_ms(500);
   lightDownAllLeds();
   _delay_ms(500);
+ }
+}
+void blipAllLedsLong(int blips){
+    for(int i=0;i<blips;i++){
+  lightUpAllLeds();
+  _delay_ms(1500);
+  lightDownAllLeds();
+  _delay_ms(1500);
  }
 }

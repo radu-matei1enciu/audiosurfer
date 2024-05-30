@@ -18,6 +18,8 @@ void lightDownAllLeds ();
 
 void lightToggleOneLed(int);
 
+void lightToggleMultipleLeds(uint8_t leds);
+
 void dimLed(int, int, int);   
    /* parameters: lednumber, 
        percentage, duration */ 
@@ -32,3 +34,4 @@ void blipLed(int, int);
    /* parameters: lednumber, blips*/
 void blipAllLeds(int);
    /* parameters:blips*/
+void blipAllLedsLong(int);
