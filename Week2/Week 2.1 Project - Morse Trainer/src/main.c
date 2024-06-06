@@ -73,7 +73,7 @@ int lightUpDotOrDash(int element){
             blipAllLeds(1); return 1;
         }
         case 1:{
-            blipAllLedsLong(1); return 1;
+            blipAllLedsSpeed(1,1500); return 1;
         }
         default:{
             return 0;
@@ -94,7 +94,7 @@ ISR(PCINT1_vect){
 
 void checkAnswer(int answer){
     if(answer==1&&correctOption==1){
-        printf("You were right it was");score++;
+        printf("You were right it was ");score++;
     }else{
     if(answer==2&&correctOption==2){
       printf("You were right it was ");score++;
@@ -122,9 +122,6 @@ int main(){
     enableButton(3);
     enableAllButtonInterrupts();
     sei();
-
-    knightRiderLeds();
-
     // Start the application
     for(int i = 0; i < 5; i++){
         int characterNumber = rand() % 36;
@@ -154,11 +151,13 @@ int main(){
         while(!buttonPushed(1) && !buttonPushed(2) && !buttonPushed(3)) {
             _delay_ms(100);
         }
-        printf("%c\nYour score is %d/5",character,score);
-        // After detecting a button press, process is handled in ISR
+        printf("%c\nYour score is %d/5\n",character,score);
+        
         _delay_ms(2000);  // Delay for next iteration to give time for observation
     }
-    //I m going to use the wordCoder function to do the dance
+    //I made a function for the knightrider since I might use it for the main project
+    knightRiderLeds();
+    //I m going to use the wordCoder function to continue the dance
     char word[]={'C','y','a'};
     wordCoder(word);
     return 0;

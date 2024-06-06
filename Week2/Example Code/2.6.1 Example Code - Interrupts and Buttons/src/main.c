@@ -1,7 +1,6 @@
 #include <util/delay.h>
 #include <avr/io.h>
 #include <avr/interrupt.h>
-
 #define LED_PORT PORTB
 #define BUTTON_PORT PORTC
 #define BUTTON_PIN PINC

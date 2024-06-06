@@ -1,3 +1,4 @@
+#include <avr/io.h>
 void enableOneLed(int);
 
 void enableMultipleLeds(uint8_t); 
@@ -23,6 +24,7 @@ void lightToggleMultipleLeds(uint8_t leds);
 void dimLed(int, int, int);   
    /* parameters: lednumber, 
        percentage, duration */ 
+void dimAllLeds(int,int);
 
 void fadeInLed(int, int);   
    /* parameters: lednumber, duration*/ 
@@ -30,9 +32,12 @@ void fadeInLed(int, int);
 void fadeOutLed(int, int);   
    /* parameters: lednumber, duration*/ 
 
+void fadeOutAllLeds(int);
+
 void blipLed(int, int);
    /* parameters: lednumber, blips*/
 void blipAllLeds(int);
    /* parameters:blips*/
-void blipAllLedsLong(int);
+void blipLedSpeed(int,int,int);
+void blipAllLedsSpeed(int,int);
 void knightRiderLeds();
